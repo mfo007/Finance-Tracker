@@ -1,5 +1,5 @@
 // Each deployment has its own IndexedDB and revision counter.
-const id = location.pathname.replace(/index\.html$/, '') + document.documentElement.lang;
+const id = location.pathname.replace(/index\.html$/, '') + 'ms'; // Preserve the original v2.0 key in both languages.
 let db, revision=0, queue=Promise.resolve(), failed=false;
 function warn(msg){
  let box=document.getElementById('warning');
@@ -28,11 +28,11 @@ function saveLocal(value,backup=false){
   store.put({revision:revision+1,data},'current')
  };
  tx.oncomplete=()=>{revision++;ok(true)};tx.onabort=()=>no(tx.error)
- })).catch(()=>{failed=true;warn(ms?'Gagal simpan. Eksport JSON dahulu. Tutup tab lain dan buka semula.':'Save failed. Export JSON now, close other tabs and reopen.');return false});
+ })).catch(()=>{failed=true;warn(!english?'Gagal simpan. Eksport JSON dahulu. Tutup tab lain dan buka semula.':'Save failed. Export JSON now, close other tabs and reopen.');return false});
  return queue
 }
-const ms=document.documentElement.lang==='ms';
-function bootFail(){warn(ms?'Pangkalan data gagal dibuka. Jangan padam data. Cuba buka semula.':'Database unavailable. Keep existing data and retry.');document.querySelector('main').inert=true}
+
+function bootFail(){warn(!english?'Pangkalan data gagal dibuka. Jangan padam data. Cuba buka semula.':'Database unavailable. Keep existing data and retry.');document.querySelector('main').inert=true}
 if('serviceWorker' in navigator){
  navigator.serviceWorker.register('./sw.js').then(reg=>{
  function offer(){const b=document.getElementById('update');b.hidden=false;b.onclick=async()=>{await queue;reg.waiting?.postMessage('activate')}}
@@ -40,6 +40,6 @@ if('serviceWorker' in navigator){
  reg.onupdatefound=()=>{const w=reg.installing;w.onstatechange=()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)offer()}};
  let controlled=!!navigator.serviceWorker.controller;
  navigator.serviceWorker.oncontrollerchange=()=>{if(controlled&&!failed)location.reload();controlled=true};
- navigator.serviceWorker.ready.then(()=>document.getElementById('offline').textContent=ms?'Sedia di luar talian':'Ready offline')
- }).catch(()=>document.getElementById('offline').textContent=ms?'Cache gagal':'Offline setup failed')
+ navigator.serviceWorker.ready.then(()=>{offlineMessage='ready';showOffline()})
+ }).catch(()=>{offlineMessage='error';showOffline()})
 }

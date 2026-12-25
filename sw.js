@@ -1,4 +1,4 @@
-const assets=["app.js", "icon-192-v14.png", "icon-512-v14.png", "index.html", "manifest.webmanifest", "store.js", "style.css"],version='d63291c36f89';
+const assets=["app.js", "icon-192-v14.png", "icon-512-v14.png", "index.html", "manifest.webmanifest", "preferences.js", "store.js", "style.css"],version='b028286c9534';
 const prefix='pwa-'+self.registration.scope+'-',key=prefix+version;
 self.onmessage=e=>{if(e.data==='activate')self.skipWaiting()};
 self.oninstall=e=>e.waitUntil(caches.open(key).then(c=>c.addAll(assets.map(p=>new Request(new URL(p,self.registration.scope),{cache:'reload'})))));
