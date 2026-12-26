@@ -58,7 +58,7 @@ function showOffline(){
 const copy={
  "Aliran — Kewangan Peribadi": "Aliran — Personal Finance",
  "Kemas kini": "Update",
- "Kewangan peribadi · 2.1": "Personal finance · 2.1",
+ "Kewangan peribadi · 2.2": "Personal finance · 2.2",
  "Kitaran gaji · 25 hingga 24": "Pay cycle · 25th to 24th",
  "Semasa": "Current",
  "Rekod pantas": "Quick entry",

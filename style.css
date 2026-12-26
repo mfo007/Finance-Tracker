@@ -145,3 +145,13 @@ body{background:#f3f5f3;padding-top:env(safe-area-inset-top)}.hero{background:#1
 .nav button{min-width:0}
 @media(max-width:420px){.nav{gap:2px;padding-inline:5px}.nav button{padding-inline:1px}.grid>*{min-width:0;overflow-wrap:anywhere}.debt-card>.row{flex-wrap:wrap}.debt-card>.row>div{max-width:100%}}
 
+
+.quick22{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.quick22 .btn{padding:12px 4px;font-size:14px;min-height:50px;border:1px solid var(--line)}
+.quick22 svg{flex:none}
+#raw22{display:block;width:100%;margin:12px 0;font:16px/1.45 system-ui;background:var(--bg);color:var(--ink);padding:12px;border:1px solid var(--line);border-radius:12px}
+#scanDialog details{margin:16px 0 4px}#scanStatus{font-size:14px;color:var(--accent)}
+.rule22{overflow-wrap:anywhere;border-top:1px solid var(--line);padding-top:14px;margin-top:16px}
+.rule22 .sub{margin:5px 0 10px}.actions22{display:flex;gap:6px;flex-wrap:wrap}
+.actions22 button{min-height:40px}#photoLabel{cursor:pointer}
+@media(max-width:370px){.quick22 .btn{flex-direction:column;font-size:13px}}
